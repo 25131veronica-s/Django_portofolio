@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ha'u-nia Portofóliu Produtu</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f9; }
+        header { background: #037df7; color: rgb(1, 6, 1); padding: 20px; text-align: center; border-radius: 8px; }
+        .produtu { background: rgb(158, 153, 153); padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Benvindu mai Ha'u-nia Portofóliu Projetu</h1>
+        <p>Lista produtu no projetu ne'ebé ha'u kria</p>
+    </header>
+
+    <div class="produtu">
+        <h2>Produtu 1: Naran Produtu</h2>
+        <p>Deskrisaun badak kona-ba produtu ida-ne'e.</p>
+    </div>
+
+    <div class="produtu">
+        <h2>Produtu 2: Naran Produtu</h2>
+        <p>Deskrisaun badak kona-ba produtu ida-ne'e.</p>
+    </div>
+    <section id="kontaktu" style="padding: 60px 10%; background-color: #0f172a; color: white;">
+        <h2>Kontaktu Ha'u</h2>
+        
+        <!-- Mensajen susesu bainhira haruka ona -->
+        {% if messages %}
+            {% for message in messages %}
+                <p style="background: #22c55e; color: white; padding: 10px; border-radius: 5px; max-width: 500px;">
+                    {{ message }}
+                </p>
+            {% endfor %}
+        {% endif %}
+    
+        <form method="POST" style="display: flex; flex-direction: column; gap: 15px; max-width: 500px;">
+            {% csrf_token %}
+            <input type="text" name="naran" placeholder="Ita-nia Naran" required style="padding: 12px; border-radius: 6px; border: none;">
+            <input type="email" name="email" placeholder="Ita-nia Email" required style="padding: 12px; border-radius: 6px; border: none;">
+            <textarea name="mensajen" rows="5" placeholder="Hakerek Ita-nia mensajen iha ne'e..." required style="padding: 12px; border-radius: 6px; border: none;"></textarea>
+            
+            <button type="submit" name="haruka_mensajen" style="background: #38bdf8; color: #0f172a; padding: 12px 20px; border-radius: 20px; font-weight: bold; border: none; cursor: pointer;">
+                Haruka Mensajen
+            </button>
+        </form>
+    </section>
+</body>
+</html>
